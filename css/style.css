@@ -1,0 +1,40 @@
+* { margin:0; padding:0; box-sizing:border-box; }
+
+html, body {
+  width:100%; height:100%;
+  background:#07060a;
+  overflow:hidden;
+  overscroll-behavior:none;
+  touch-action:none;
+  -webkit-user-select:none; user-select:none;
+  -webkit-tap-highlight-color:transparent;
+  font-family:ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+#wrap {
+  position:fixed; inset:0;
+  display:flex; align-items:center; justify-content:center;
+  background:#07060a;
+}
+
+#screen {
+  display:block;
+  image-rendering:pixelated;
+  image-rendering:crisp-edges;
+  -ms-interpolation-mode:nearest-neighbor;
+  touch-action:none;
+  background:#0d0b12;
+}
+
+/* Shown only when the viewport is far too small to play comfortably. */
+#rotate {
+  display:none;
+  position:fixed; inset:0;
+  align-items:center; justify-content:center;
+  flex-direction:column; gap:.6em;
+  background:#07060a; color:#c8c2d8;
+  font-size:18px; text-align:center; letter-spacing:.08em;
+  z-index:10;
+}
+#rotate small { color:#6b6480; font-size:13px; }
+body.too-small #rotate { display:flex; }
